@@ -26,6 +26,7 @@ The hook rejects commits that violate the standard. Bypass with `--no-verify` if
 ## Install the git commit template
 
 ```bash
+mkdir -p ~/.config/git
 curl -o ~/.config/git/commit-template.txt https://raw.githubusercontent.com/HermeticOrmus/commit-standard-skills/main/commit-template.txt
 git config --global commit.template ~/.config/git/commit-template.txt
 ```

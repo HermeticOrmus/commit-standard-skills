@@ -1,0 +1,15 @@
+{
+  "name": "commit-standard-skills",
+  "description": "The Ormus Commit Standard (OCS) v1.0 as a Claude Code skill",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "commit-standard-skills",
+      "source": "./",
+      "description": "Disciplined git commit messages following the Ormus Commit Standard (OCS) v1.0: type(scope) structure, imperative subject, no emoji, no AI footers, atomicity rules."
+    }
+  ]
+}

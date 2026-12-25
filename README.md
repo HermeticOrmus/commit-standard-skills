@@ -19,6 +19,8 @@
 
 > **A single `CLAUDE.md` for disciplined git commit messages. The Ormus Commit Standard (OCS) v1.0 — Conventional Commits + Chris Beams seven rules + a couple of additions, minus the emoji + AI-footer noise.**
 
+> Install it in one line: see [Install](#install).
+
 ## The shape
 
 ```
@@ -50,6 +52,53 @@ Full standard: [`CLAUDE.md`](CLAUDE.md). Worked good/bad examples: [`EXAMPLES.md
 
 ## Install
 
+### As a Claude Code plugin, in one line
+
+The same content as an installable skill: [`skills/commit-standard/`](skills/commit-standard/). This repository is its own plugin marketplace, so one line adds it and installs the skill `commit-standard`:
+
+```bash
+claude plugin install commit-standard-skills --marketplace HermeticOrmus/commit-standard-skills
+```
+
+Or in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/commit-standard-skills
+claude plugin install commit-standard-skills@commit-standard-skills
+```
+
+Check what was installed:
+
+```bash
+claude plugin details commit-standard-skills@commit-standard-skills
+```
+
+The inventory shows `Skills (1)  commit-standard`.
+
+### With the skills CLI
+
+The [`skills`](https://skills.sh/docs) CLI installs the same skill for Claude Code and other agents:
+
+```bash
+npx skills add HermeticOrmus/commit-standard-skills
+```
+
+To see what it would install first:
+
+```bash
+npx skills add HermeticOrmus/commit-standard-skills --list
+```
+
+### By hand (fallback)
+
+Clone the repository and copy the skill folder into your Claude Code skills directory:
+
+```bash
+git clone https://github.com/HermeticOrmus/commit-standard-skills.git
+mkdir -p ~/.claude/skills
+cp -r commit-standard-skills/skills/commit-standard ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository.
@@ -57,10 +106,6 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository.
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/commit-standard-skills/main/CLAUDE.md
 ```
-
-### As a Claude Code skill
-
-The same content as an installable skill: [`skills/commit-standard/`](skills/commit-standard/).
 
 ### As a git commit-msg hook
 
@@ -80,6 +125,7 @@ For CI-enforced compliance, [`commitlint.config.json`](commitlint.config.json) c
 [`commit-template.txt`](commit-template.txt) prefills the message structure on every `git commit`:
 
 ```bash
+mkdir -p ~/.config/git
 curl -o ~/.config/git/commit-template.txt https://raw.githubusercontent.com/HermeticOrmus/commit-standard-skills/main/commit-template.txt
 git config --global commit.template ~/.config/git/commit-template.txt
 ```

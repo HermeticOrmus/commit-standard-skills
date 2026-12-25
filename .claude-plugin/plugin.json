@@ -1,0 +1,12 @@
+{
+  "name": "commit-standard-skills",
+  "description": "Disciplined git commit messages following the Ormus Commit Standard (OCS) v1.0: type(scope) structure, imperative subject, no emoji, no AI footers, atomicity rules.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/commit-standard-skills",
+  "repository": "https://github.com/HermeticOrmus/commit-standard-skills",
+  "license": "MIT",
+  "keywords": ["git", "commit-messages", "conventional-commits", "skills"]
+}
